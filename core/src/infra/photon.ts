@@ -2,12 +2,14 @@ import type { Geocoder } from '../domain/geo/geocoder.ts'
 import { Place } from '../domain/geo/place.ts'
 import { Point } from '../domain/geo/point.ts'
 import type { Region } from '../domain/geo/region.ts'
+import { AGENT } from './agent.ts'
 
 const URL = 'https://photon.komoot.io'
 const LIMIT = 10
-const AGENT = 'passa-la/1.0 (+https://github.com/passa-la/app)'
 
 type Fetch = (url: string, init?: { headers?: Record<string, string> }) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
+
+const send: Fetch = (url, init) => fetch(url, init)
 
 type Feature = {
     geometry?: { coordinates?: number[] }
@@ -42,11 +44,13 @@ const row = (f: Feature): Row | null => {
 export class Photon implements Geocoder {
     private readonly base: string
     private readonly get: Fetch
+    private readonly headers: Record<string, string>
     private readonly memo = new Map<string, Place[]>()
 
-    constructor(get: Fetch = fetch as unknown as Fetch, base = URL) {
+    constructor(get: Fetch = send, base = URL, headers: Record<string, string> = AGENT) {
         this.get = get
         this.base = base
+        this.headers = headers
     }
 
     async find(q: string, r: Region): Promise<Place[]> {
@@ -97,7 +101,7 @@ export class Photon implements Geocoder {
     }
 
     private async features(path: string): Promise<Feature[]> {
-        const res = await this.get(`${this.base}${path}`, { headers: { 'User-Agent': AGENT } })
+        const res = await this.get(`${this.base}${path}`, { headers: this.headers })
 
         if (!res.ok) {
             throw new Error(`Photon ${res.status}`)

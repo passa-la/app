@@ -27,6 +27,21 @@ describe('walking route', () => {
         expect(w.points).toHaveLength(3)
     })
 
+    it('sends the app agent by default and no extra header in the browser', async () => {
+        const sent: (Record<string, string> | undefined)[] = []
+        const get = async (_: string, init?: { headers?: Record<string, string> }) => {
+            sent.push(init?.headers)
+
+            return { ok: false, json: async () => ({}) }
+        }
+
+        await new Osrm(get).walk(from, to)
+        await new Osrm(get, undefined, {}).walk(from, to)
+
+        expect(sent[0]?.['User-Agent']).toContain('passa-la')
+        expect(sent[1]).toEqual({})
+    })
+
     it('walks in a straight line when routing is down', async () => {
         const w = await new Osrm(async () => ({ ok: false, json: async () => ({}) })).walk(from, to)
 

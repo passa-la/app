@@ -7,6 +7,7 @@ import type { Net } from './data/net.ts'
 import { Direct } from './domain/transit/direct.ts'
 import { Nearby } from './domain/transit/nearby.ts'
 import { Timetable } from './domain/transit/timetable.ts'
+import { AGENT } from './infra/agent.ts'
 import { area } from './infra/area.ts'
 import { Osrm } from './infra/osrm.ts'
 import { Photon } from './infra/photon.ts'
@@ -21,12 +22,12 @@ export type Kit = {
     walker: Osrm
 }
 
-export const kit = (net: Net): Kit => ({
+export const kit = (net: Net, headers: Record<string, string> = AGENT): Kit => ({
     net,
     find: new Find(net),
-    lookup: new Lookup(new Photon(), area),
+    lookup: new Lookup(new Photon(undefined, undefined, headers), area),
     search: new Search(new Nearby(net)),
     show: new Show(net, new Timetable(net)),
     trip: new Trip(new Direct(net)),
-    walker: new Osrm(),
+    walker: new Osrm(undefined, undefined, headers),
 })
