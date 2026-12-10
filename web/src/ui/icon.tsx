@@ -18,6 +18,12 @@ import quiet from '../../vendor/lucide/megaphone-off.svg'
 import shield from '../../vendor/lucide/shield-check.svg'
 import phone from '../../vendor/lucide/smartphone.svg'
 import offline from '../../vendor/lucide/wifi-off.svg'
+import close from '../../vendor/lucide/x.svg'
+import flip from '../../vendor/lucide/arrow-up-down.svg'
+import locate from '../../vendor/lucide/locate-fixed.svg'
+import search from '../../vendor/lucide/search.svg'
+import silent from '../../vendor/lucide/bell-off.svg'
+import star from '../../vendor/lucide/star.svg'
 import s from './icon.module.css'
 
 const glyphs = {
@@ -40,6 +46,12 @@ const glyphs = {
     shield,
     phone,
     offline,
+    close,
+    flip,
+    locate,
+    search,
+    silent,
+    star,
 }
 
 export type Glyph = keyof typeof glyphs

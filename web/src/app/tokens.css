@@ -10,6 +10,7 @@
     --color-sun: #ffc21a;
     --color-sun-ink: #1d1600;
     --color-back: #7c3aed;
+    --color-alert: #b42318;
     --font-display: var(--font-archivo), system-ui, sans-serif;
     --font-body: var(--font-archivo), system-ui, sans-serif;
     --radius-sm: 10px;

@@ -65,6 +65,49 @@
     font-size: 15px;
 }
 
+.chip {
+    gap: 6px;
+    padding: 6px 14px;
+    border-width: 1px;
+    border-color: var(--color-edge);
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chip:hover {
+    border-color: var(--color-ink);
+}
+
+.chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.on {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.round {
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.round .glyph {
+    font-size: 20px;
+}
+
+.chip .glyph {
+    font-size: 16px;
+}
+
 @keyframes drop {
     0%,
     100% {
