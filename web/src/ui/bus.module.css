@@ -1,0 +1,27 @@
+.body {
+    fill: var(--color-sun);
+    stroke: var(--color-ink);
+    stroke-width: 2.5;
+}
+
+.back .body {
+    fill: var(--color-back);
+}
+
+.mini .body {
+    stroke-width: 4.5;
+}
+
+.front {
+    fill: var(--color-ink);
+}
+
+.rear {
+    fill: var(--color-ink);
+    opacity: 0.45;
+}
+
+.window {
+    fill: var(--color-ink);
+    opacity: 0.18;
+}

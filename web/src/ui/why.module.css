@@ -1,0 +1,120 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-12);
+    align-items: end;
+}
+
+.mark {
+    background-image: linear-gradient(var(--color-sun), var(--color-sun));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 38%;
+}
+
+@media (scripting: enabled) {
+    .mark {
+        background-size: 0% 38%;
+        transition: background-size 1s 0.4s var(--ease-swap);
+    }
+
+    [data-seen] .mark {
+        background-size: 100% 38%;
+    }
+}
+
+.letter p {
+    font-size: 20px;
+    margin: 0 0 var(--space-4);
+}
+
+.letter .muted {
+    color: var(--color-mute);
+    font-size: 18px;
+}
+
+.sign {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    font-size: 15px;
+    color: var(--color-mute);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.sign b {
+    display: block;
+    color: var(--color-ink);
+    font-size: 16px;
+}
+
+.sign a {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.principles {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-12) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+}
+
+.principle {
+    border-top: 3px solid var(--color-ink);
+    padding-top: var(--space-6);
+}
+
+.badge {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--space-4);
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-sun);
+    font-size: 24px;
+    transition: transform 0.3s var(--ease-pop);
+}
+
+.principle:hover .badge {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.principle h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+}
+
+.principle p {
+    margin: 0;
+    color: var(--color-mute);
+    font-size: 16px;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principles {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-8) var(--space-4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mark {
+        background-size: 100% 38%;
+    }
+}

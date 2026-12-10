@@ -1,0 +1,15 @@
+.offline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--space-3);
+    background: var(--color-ink-soft);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.glyph {
+    color: var(--color-sun);
+}

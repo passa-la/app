@@ -1,0 +1,239 @@
+.wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    animation: var(--rise) 0.9s 0.3s var(--ease-out) both;
+}
+
+.phone {
+    width: 310px;
+    height: 640px;
+    border: 10px solid var(--color-ink);
+    border-radius: 46px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-phone);
+    overflow: hidden;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+}
+
+.map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.feet {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3;
+    stroke-dasharray: 1 6;
+    stroke-linecap: round;
+}
+
+.stop {
+    fill: var(--color-card);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+}
+
+.board {
+    fill: var(--color-card);
+    stroke: var(--color-ink);
+    stroke-width: 4;
+}
+
+.goal {
+    fill: var(--color-ink);
+    stroke: var(--color-sun);
+    stroke-width: 4;
+}
+
+.top {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-sun);
+    color: var(--color-sun-ink);
+    border-radius: var(--radius-pill);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chipGlyph {
+    font-size: 14px;
+}
+
+.toast {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    transform: translateY(-130%);
+    transition: transform 0.45s var(--ease-out);
+}
+
+.shown {
+    transform: translateY(0);
+}
+
+.toastGlyph {
+    font-size: 20px;
+    color: var(--color-sun);
+}
+
+.toast b {
+    display: block;
+    font-size: 13px;
+}
+
+.toast small {
+    display: block;
+    font-size: 11px;
+    color: var(--color-on-ink-mute);
+}
+
+.count {
+    margin-left: auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--color-sun);
+}
+
+.sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-card);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 10px 16px 18px;
+    box-shadow: 0 -6px 24px color-mix(in srgb, var(--color-ink) 14%, transparent);
+    animation: sheet 0.8s 0.9s var(--ease-out) both;
+}
+
+.handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-edge);
+    margin: 0 auto 12px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.name small {
+    display: block;
+    color: var(--color-mute);
+    font-weight: 500;
+    font-size: 11px;
+}
+
+.over {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-mute);
+    margin: 14px 0 2px;
+}
+
+.where {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.walk {
+    font-size: 12px;
+    color: var(--color-mute);
+}
+
+.times {
+    display: grid;
+    gap: 6px;
+    border-top: 1px solid var(--color-edge);
+    margin-top: 10px;
+    padding-top: 8px;
+}
+
+.time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-mute);
+}
+
+.time b {
+    font-size: 18px;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.grow {
+    flex: 1;
+}
+
+.left {
+    font-variant-numeric: tabular-nums;
+}
+
+.note {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--color-mute);
+    white-space: nowrap;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+@keyframes sheet {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: none;
+    }
+}

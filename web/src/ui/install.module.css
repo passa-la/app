@@ -1,0 +1,120 @@
+.install {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    border-radius: var(--radius-xl);
+    padding: var(--space-16) var(--space-12);
+}
+
+.steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-12) 0 0;
+}
+
+.steps::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 44px;
+    right: 33%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--color-sun) 0 8px, transparent 8px 16px);
+    transform-origin: left;
+}
+
+.n {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-4);
+    border-radius: 50%;
+    background: var(--color-sun);
+    color: var(--color-sun-ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+}
+
+@media (scripting: enabled) {
+    .steps::before {
+        transform: scaleX(0);
+        transition: transform 1.2s 0.3s ease-out;
+    }
+
+    .install[data-seen] .steps::before {
+        transform: scaleX(1);
+    }
+
+    .n {
+        transform: scale(0);
+        transition: transform 0.5s var(--ease-pop);
+        transition-delay: calc(var(--i) * 350ms + 200ms);
+    }
+
+    .install[data-seen] .n {
+        transform: scale(1);
+    }
+}
+
+.steps h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 20px;
+}
+
+.steps p {
+    margin: 0;
+    color: var(--color-on-ink-mute);
+    font-size: 16px;
+}
+
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-ink-soft);
+}
+
+.foot p {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin: 0;
+    color: var(--color-on-ink-mute);
+    font-size: 15px;
+}
+
+.glyph {
+    font-size: 18px;
+    color: var(--color-sun);
+}
+
+@media (max-width: 900px) {
+    .install {
+        padding: var(--space-12) var(--space-6);
+        border-radius: var(--radius-lg);
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .steps::before {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .n {
+        transform: none;
+    }
+}
