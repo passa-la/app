@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { instagram, repo } from '@/core/links.ts'
 import { Brand } from './brand.tsx'
 import { Bus } from './bus.tsx'
@@ -40,6 +41,9 @@ export function Footer() {
                                 <a href={href}>{label}</a>
                             </li>
                         ))}
+                        <li>
+                            <Link href="/search">Buscar no navegador</Link>
+                        </li>
                     </ul>
                 </nav>
 

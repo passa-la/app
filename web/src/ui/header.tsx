@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useSyncExternalStore } from 'react'
 import { Brand } from './brand.tsx'
 import { Download } from './button.tsx'
@@ -35,6 +36,9 @@ export function Header() {
                             {label}
                         </a>
                     ))}
+                    <Link className={s.link} href="/search">
+                        Buscar
+                    </Link>
                     <Download small>Baixar</Download>
                 </nav>
             </div>

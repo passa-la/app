@@ -43,8 +43,8 @@ export function Hero() {
                     </p>
                     <div className={s.ctas}>
                         <Download />
-                        <Anchor tone="ghost" href="#instalar">
-                            Como instalar
+                        <Anchor tone="ghost" icon="search" href="/search">
+                            Buscar no navegador
                         </Anchor>
                     </div>
                     <div className={s.facts}>

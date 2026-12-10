@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import s from './faq.module.css'
 import { Icon } from './icon.tsx'
@@ -18,7 +19,13 @@ const questions: [string, ReactNode][] = [
         </>,
     ],
     ['Precisa de internet?', 'Pra ver linhas, horários, favoritas, avisos e rotinas, não. O mapa, a busca de lugar e o caminho a pé precisam.'],
-    ['Tem pra iPhone?', 'Ainda não. Por enquanto é só Android 7 ou mais novo.'],
+    [
+        'Tem pra iPhone?',
+        <>
+            O app ainda não, é só pra Android 7 ou mais novo. Mas no iPhone, ou no computador, dá pra <Link href="/search">buscar linhas e horários
+            aqui no navegador</Link>.
+        </>,
+    ],
     [
         'Como atualizo?',
         'As linhas e os horários atualizam sozinhos. Quando sai uma versão nova do app, é só baixar o APK de novo e instalar por cima, sem perder nada.',
