@@ -1,10 +1,13 @@
-# passa lá? · app
+<p align="center"><img src="mobile/assets/icon.png" width="96" alt="passa lá?"></p>
 
-App Android do [passa lá?](https://github.com/passa-la/site): quais ônibus passam perto de onde você vai,
-os horários previstos em cada parada e as linhas diretas entre dois lugares, na Região Metropolitana do Recife.
+<h1 align="center">passa lá?</h1>
 
-Sem servidor: a rede inteira (linhas, paradas, trajetos e as 90 mil viagens com horário) vai dentro do app,
-e toda conta roda no celular. Linhas, horários e favoritas funcionam sem internet.
+<p align="center">Quais ônibus passam perto de onde você vai, os horários previstos em cada parada e as linhas diretas entre dois lugares, na Região Metropolitana do Recife: num app Android que funciona sem internet e no site, direto no navegador.</p>
+
+<p align="center"><a href="https://github.com/passa-la/app/actions/workflows/ci.yml"><img src="https://github.com/passa-la/app/actions/workflows/ci.yml/badge.svg" alt="CI"></a></p>
+
+Sem servidor: a rede inteira (linhas, paradas, trajetos e as 90 mil viagens com horário) vai dentro do app e do
+site, e toda conta roda no aparelho. No app, linhas, horários e favoritas funcionam sem internet.
 
 ## Instalar
 
@@ -16,37 +19,63 @@ QR code com o celular. O Android pode pedir pra permitir a instalação de fonte
 O app atualiza as linhas sozinho: uma vez por dia ele confere o release `data` e baixa a rede nova quando ela
 muda. Versões novas do próprio app saem como releases `v*` e precisam ser instaladas por cima.
 
+Sem Android, ou no computador, a busca roda no site, em `/search`: linhas, trajetos, horários, De → Para,
+favoritas e avisos com a aba aberta.
+
+![Busca no navegador: De → Para com o trajeto, onde pegar e o caminho a pé](docs/images/search.png)
+
 ## Como funciona
 
-1. O gerador (`tools/gtfs`) lê o [GTFS do Grande Recife](https://www.granderecife.pe.gov.br/gtfs/gtfs.zip)
-   com as mesmas regras do site: só ônibus com serviço ativo, o trajeto mais usado de cada sentido e tipo de
-   dia, e todas as viagens agrupadas por sequência de paradas, com o horário em cada parada.
-2. Tudo vira um arquivo binário compacto (`assets/net.bin`, uns 8 MB, 2,3 MB comprimido no APK) com as
-   linhas e paradas num cabeçalho JSON e o resto em arrays (`src/data/codec.ts`). O app leva o arquivo cru
-   porque descomprimir em JavaScript no celular leva segundos; `dist/net.bin.gz` e `dist/net.json` são a
-   versão comprimida pras atualizações.
-3. No celular, `src/data/net.ts` carrega o arquivo na memória e responde as consultas que no site são SQL com
-   PostGIS: paradas num raio, sentidos do dia, horários numa parada e linhas diretas.
-4. As regras ficam em `src/domain` (sem React nem Expo) e os casos de uso em `src/cases`, portados do site e
-   testados com as mesmas fixtures.
+1. O gerador (`core/tools/gtfs`) lê o [GTFS do Grande Recife](https://www.granderecife.pe.gov.br/gtfs/gtfs.zip):
+   só ônibus com serviço ativo, o trajeto mais usado de cada sentido e tipo de dia, e todas as viagens agrupadas
+   por sequência de paradas, com o horário em cada parada.
+2. Tudo vira um arquivo binário compacto (`net.bin`, uns 8 MB, 2,4 MB comprimido) com as linhas e paradas num
+   cabeçalho JSON e o resto em arrays (`core/src/data/codec.ts`). O app leva o arquivo cru, porque descomprimir em
+   JavaScript no celular leva segundos; `dist/net.bin.gz` e `dist/net.json` são a versão comprimida que vai pro
+   release `data`.
+3. `core/src/data/net.ts` carrega o arquivo na memória e responde as consultas: paradas num raio, sentidos do
+   dia, horários numa parada e linhas diretas. O app e o site usam o mesmo código.
+4. As regras ficam em `core/src/domain` (sem React nem Expo) e os casos de uso em `core/src/cases`. Os hooks de
+   React que não dependem de plataforma (linha, lugares, caminho a pé, favoritas) ficam em `hooks/`.
 
-## Rodando
+## Arquitetura
+
+O GitHub Actions gera a rede toda semana e publica no release `data`. O app baixa dali; o site embute a rede no
+build e o navegador faz as contas.
+
+```mermaid
+flowchart LR
+  gtfs[GTFS<br/>Grande Recife] -->|HTTP| gen[Gerador<br/>core/tools/gtfs]
+  gen -->|net.bin.gz| rel[(Release data<br/>GitHub)]
+  rel -->|HTTP, 1x por dia| app[App Android<br/>Expo]
+  rel -->|HTTP, no build| web[Site<br/>Next.js]
+  web -->|net.bin.gz| nav[Navegador<br/>motor do core]
+  app -->|HTTP| geo[Photon e OSRM<br/>OpenStreetMap]
+  nav -->|HTTP| geo
+  app -->|tiles| ofm[OpenFreeMap]
+  nav -->|tiles| ofm
+```
+
+## Desenvolvimento
 
 Precisa de Node 26 e pnpm.
 
 ```sh
 pnpm install
-pnpm data          # baixa o GTFS e gera assets/net.bin e dist/
-pnpm test          # Vitest
-pnpm check         # TypeScript
-pnpm start         # Metro
+pnpm data          # baixa o GTFS e gera mobile/assets/net.bin e dist/
+pnpm check         # TypeScript e lint de todos os pacotes
+pnpm test          # testes do core e do site
+pnpm build         # build do site
+pnpm --filter web dev      # site em http://localhost:3000
+pnpm --filter mobile start # Metro
 ```
 
 `pnpm data -- --zip arquivo.zip` usa um GTFS já baixado.
 
-O mapa usa o MapLibre nativo, que não roda no Expo Go: o app precisa de um build de desenvolvimento.
+O mapa do app usa o MapLibre nativo, que não roda no Expo Go: o app precisa de um build de desenvolvimento.
 
 ```sh
+cd mobile
 npx expo prebuild --platform android
 cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -61,7 +90,7 @@ ninja, que dispara um compilador por núcleo (mais dois) e sem esse limite pode 
 
 | Action | Quando | O que faz |
 | --- | --- | --- |
-| `ci.yml` | cada push | testes e TypeScript |
+| `ci.yml` | cada push na main e pull request | TypeScript e lint, testes e build do site |
 | `data.yml` | toda segunda, 04:00 do Recife (ou na mão) | gera a rede e, se o feed mudou, publica `net.bin.gz` e `net.json` no release `data` |
 | `release.yml` | tag `v*` | gera a rede, compila o APK assinado (arm64 e armv7) e publica o release |
 
@@ -72,14 +101,13 @@ da versão anterior, então guarde uma cópia fora do GitHub.
 ## Estrutura
 
 ```
-src/app/       telas (expo-router)
-src/domain/    geo e transporte: Point, Line, Way, Plan, Direct, Timetable…
-src/cases/     Search, Show, Trip, Find
-src/data/      formato do arquivo e a rede em memória
-src/ui/        tema e componentes
-tools/gtfs/    gerador: GTFS → net.bin
-tests/         Vitest e fixtures de GTFS
+core/          @passa-la/core: domain, cases, data, Photon e OSRM, gerador do GTFS e testes
+hooks/         @passa-la/hooks: hooks de React que o app e o site dividem
+mobile/        app Android (Expo): telas, ui e infra do aparelho
+web/           site (Next.js): landing e busca no navegador
 ```
+
+As decisões de arquitetura estão no [ADR](ADR.md).
 
 ## Créditos
 
