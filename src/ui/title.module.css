@@ -1,0 +1,25 @@
+.kicker {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+    margin: 0 0 var(--space-3);
+}
+
+.large {
+    font-size: clamp(36px, 5vw, 64px);
+    max-width: 16ch;
+    margin: 0;
+}
+
+.sub {
+    color: var(--color-mute);
+    font-size: 19px;
+    max-width: 52ch;
+    margin: 0;
+}
+
+.dark {
+    color: var(--color-on-ink-mute);
+}

@@ -1,0 +1,76 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-pill);
+    padding: 14px 24px;
+    border: 2px solid var(--color-ink);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.55;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s,
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.glyph {
+    font-size: 20px;
+}
+
+.sun {
+    background: var(--color-sun);
+    color: var(--color-sun-ink);
+    box-shadow: var(--shadow-pop);
+}
+
+.sun:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--color-ink);
+}
+
+.sun:hover .glyph {
+    animation: drop 0.6s ease-in-out infinite;
+}
+
+.ink {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+}
+
+.ink:hover {
+    transform: translateY(-2px);
+}
+
+.ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-edge);
+}
+
+.ghost:hover {
+    border-color: var(--color-ink);
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.small {
+    padding: 9px 16px;
+    font-size: 15px;
+}
+
+@keyframes drop {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(3px);
+    }
+}

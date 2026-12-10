@@ -1,0 +1,41 @@
+.bell {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-pill);
+    padding: 3px 7px;
+    color: var(--color-ink);
+}
+
+.on {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 700;
+}
+
+.glyph {
+    font-size: 13px;
+}
+
+.ring {
+    animation: ring 0.9s ease-in-out;
+}
+
+@keyframes ring {
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+    15%,
+    45%,
+    75% {
+        transform: rotate(-18deg);
+    }
+    30%,
+    60%,
+    90% {
+        transform: rotate(18deg);
+    }
+}
