@@ -7,7 +7,7 @@ import { Chips } from '../chips.tsx'
 import { Code } from '../code.tsx'
 import { Icon } from '../icon.tsx'
 import { DAYS, meters } from '@passa-la/core/format.ts'
-import type { Spot } from '../marks.ts'
+import type { Spot } from '@passa-la/hooks/marks.ts'
 import { Nick } from '../nick.tsx'
 import { useTone } from '../theme.ts'
 

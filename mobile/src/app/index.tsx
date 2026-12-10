@@ -17,7 +17,7 @@ import { Icon } from '../ui/icon.tsx'
 import { LinePanel } from '../ui/line/panel.tsx'
 import { useLine } from '@passa-la/hooks/line.ts'
 import { Board } from '../ui/map/board.tsx'
-import { place as toPlace, type Spot, useMarks } from '../ui/marks.ts'
+import { place as toPlace, type Spot, useMarks } from '@passa-la/hooks/marks.ts'
 import { useMe } from '../ui/me.ts'
 import { useNet } from '../ui/net.tsx'
 import { Near } from '../ui/place/near.tsx'
@@ -60,7 +60,7 @@ export default function Home() {
     const [text, setText] = useState<Record<End, string>>({ from: '', to: '' })
     const [field, setField] = useState<End>('from')
     const [start, setStart] = useState<{ stop: string | null; end: string | null } | null>(null)
-    const marks = useMarks()
+    const marks = useMarks(shelf)
     const me = useMe()
     const alarms = useAlarms()
     const [bells, setBells] = useState(false)

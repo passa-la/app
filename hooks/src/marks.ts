@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Place } from '@passa-la/core/domain/geo/place.ts'
 import { Point } from '@passa-la/core/domain/geo/point.ts'
 import type { Line } from '@passa-la/core/domain/transit/line.ts'
-import { shelf } from '../infra/shelf.ts'
+import type { Shelf } from './shelf.ts'
 
 const KEEP = 6
 const NICK = 30
@@ -17,7 +17,7 @@ const short = (s: string) => s.trim().slice(0, NICK)
 
 export const place = (s: Spot) => new Place(s.nick || s.name, s.nick ? s.name : s.label, new Point(s.lat, s.lon))
 
-export const useMarks = () => {
+export const useMarks = (shelf: Shelf) => {
     const [favs, setFavs] = useState<Fav[]>(() => shelf.get('favs', []))
     const [spots, setSpots] = useState<Spot[]>(() => shelf.get('spots', []))
     const [seen, setSeen] = useState<Seen[]>(() => shelf.get('seen', []))
