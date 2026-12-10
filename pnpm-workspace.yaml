@@ -1,5 +1,6 @@
 packages:
   - core
+  - hooks
   - mobile
   - web
 allowBuilds:

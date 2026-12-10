@@ -14,7 +14,7 @@ import { Nick } from '../nick.tsx'
 import { Remind } from './remind.tsx'
 import { clock, DAYS, hours, label, meters, wait } from '@passa-la/core/format.ts'
 import { useTone } from '../theme.ts'
-import type { LineState } from './use.ts'
+import type { LineState } from '@passa-la/hooks/line.ts'
 
 const named = (s: Stop) => s.name || `Parada ${s.id}`
 

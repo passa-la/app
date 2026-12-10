@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { Point } from '@passa-la/core/domain/geo/point.ts'
 import { Day } from '@passa-la/core/domain/transit/day.ts'
 import { Moment } from '@passa-la/core/domain/transit/moment.ts'
-import type { Kit } from '../net.tsx'
+import type { Kit } from '@passa-la/core/kit.ts'
 
 const TICK = 30000
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Place } from '@passa-la/core/domain/geo/place.ts'
-import type { Kit } from '../net.tsx'
+import type { Kit } from '@passa-la/core/kit.ts'
 
 const WAIT = 300
 
