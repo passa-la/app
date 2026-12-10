@@ -28,3 +28,6 @@ jobs:
 
       - name: Testes
         run: pnpm test
+
+      - name: Build do site
+        run: pnpm build

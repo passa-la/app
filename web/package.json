@@ -1,9 +1,8 @@
 {
-  "name": "passa-la-landing",
+  "name": "web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.28.4",
   "scripts": {
     "dev": "next dev",
     "check": "next typegen && tsc --noEmit && eslint",
@@ -11,6 +10,8 @@
     "build": "next build"
   },
   "dependencies": {
+    "@passa-la/core": "workspace:*",
+    "maplibre-gl": "^6.21.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
