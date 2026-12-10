@@ -1,0 +1,30 @@
+.ground {
+    fill: var(--color-paper);
+}
+
+.street,
+.outline,
+.line {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.street {
+    stroke: var(--color-edge);
+}
+
+.outline {
+    stroke: var(--color-ink);
+}
+
+.line {
+    stroke: var(--color-sun);
+}
+
+.back {
+    stroke: var(--color-back);
+}
+
+.faded path {
+    opacity: 0.25;
+}

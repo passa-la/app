@@ -37,12 +37,12 @@ yarn-error.*
 *.tsbuildinfo
 
 # generated native folders
-/ios
-/android
-/modules/*/android/build
+/mobile/ios
+/mobile/android
+/mobile/modules/*/android/build
 
 # generated data
-/assets/net.bin
-/assets/net.json
+/mobile/assets/net.bin
+/mobile/assets/net.json
 /dist/
 /tmp/

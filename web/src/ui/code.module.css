@@ -1,0 +1,20 @@
+.code {
+    flex: none;
+    background: var(--color-sun);
+    color: var(--color-sun-ink);
+    border-radius: var(--radius-sm);
+    min-width: 52px;
+    text-align: center;
+    padding: 2px 8px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.small {
+    font-size: 13px;
+    min-width: 46px;
+}
+
+.large {
+    font-size: 17px;
+}

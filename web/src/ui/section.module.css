@@ -1,0 +1,18 @@
+.block {
+    padding-bottom: var(--space-24);
+    scroll-margin-top: 72px;
+}
+
+.top {
+    padding-top: var(--space-24);
+}
+
+@media (max-width: 900px) {
+    .block {
+        padding-bottom: var(--space-16);
+    }
+
+    .top {
+        padding-top: var(--space-16);
+    }
+}

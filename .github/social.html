@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;900&display=block">
+  <style>
+    html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+    body {
+      box-sizing: border-box;
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 48px;
+      align-items: center;
+      background: #f6f3ea;
+      color: #17150f;
+      font-family: Archivo, sans-serif;
+    }
+    .icon { width: 96px; height: 96px; border-radius: 22px; display: block; }
+    h1 { margin: 32px 0 20px; display: inline-block; background: #17150f; color: #f3efe3; border-radius: 999px; padding: 8px 32px 12px; font-size: 80px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+    h1 b { color: #ffc21a; }
+    p { margin: 0; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+    mark { background: #ffc21a; color: #1d1600; border-radius: 10px; padding: 0 8px; }
+    .shot { width: 400px; height: 512px; background: url(../docs/images/hero.png) no-repeat -556px -68px / 1037px 648px; }
+  </style>
+</head>
+<body>
+  <div>
+    <img class="icon" src="../web/src/ui/assets/icon.png" alt="">
+    <h1>passa lá<b>?</b></h1>
+    <p>Qual ônibus passa perto de onde você vai no <mark>Grande Recife</mark>, e quando.</p>
+  </div>
+  <div class="shot"></div>
+</body>
+</html>

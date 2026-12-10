@@ -1,0 +1,43 @@
+.day {
+    --rail: 196px;
+    position: relative;
+    margin-top: var(--space-16);
+}
+
+.day::before,
+.day::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 40px;
+}
+
+.day::before {
+    left: calc(var(--rail) - 7px);
+    width: 14px;
+    border-radius: 7px;
+    background: var(--color-edge);
+}
+
+.day::after {
+    left: calc(var(--rail) - 1px);
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--color-sun) 0 10px, transparent 10px 20px);
+}
+
+.bus {
+    position: absolute;
+    top: 0;
+    left: calc(var(--rail) - 13px);
+    z-index: 2;
+    width: 26px;
+    height: 50px;
+    will-change: transform;
+}
+
+@media (max-width: 900px) {
+    .day {
+        --rail: 14px;
+        margin-top: var(--space-12);
+    }
+}

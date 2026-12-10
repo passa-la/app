@@ -1,0 +1,110 @@
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-12) 0 230px;
+}
+
+.grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-12);
+    align-items: center;
+}
+
+.word {
+    display: inline-block;
+    animation: var(--rise) 0.7s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms);
+}
+
+.mark {
+    background: var(--color-sun);
+    color: var(--color-sun-ink);
+    padding: 0 0.12em;
+    border-radius: var(--radius-sm);
+}
+
+.lead {
+    font-size: 20px;
+    color: var(--color-mute);
+    max-width: 36ch;
+    margin: 0 0 var(--space-8);
+    animation: var(--rise) 0.7s 0.55s both;
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    animation: var(--rise) 0.7s 0.65s both;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    font-size: 15px;
+    font-weight: 600;
+    animation: var(--rise) 0.7s 0.75s both;
+}
+
+.facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.fact {
+    font-size: 18px;
+    color: var(--color-ink);
+}
+
+.qr {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    max-width: 380px;
+    background: var(--color-card);
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
+    box-shadow: var(--shadow-card);
+    animation: var(--rise) 0.7s 0.85s both;
+}
+
+.code {
+    width: 92px;
+    height: 92px;
+    border-radius: var(--radius-sm);
+    image-rendering: pixelated;
+}
+
+.qr strong {
+    display: block;
+    font-size: 15px;
+}
+
+.qr small {
+    display: block;
+    color: var(--color-mute);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        padding: var(--space-8) 0 220px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .qr {
+        display: none;
+    }
+}

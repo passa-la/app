@@ -1,0 +1,37 @@
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+}
+
+.mark {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.mark b {
+    color: var(--color-sun);
+}
+
+.small {
+    font-size: 13px;
+    padding: 4px 10px;
+}
+
+.soft {
+    background: var(--color-ink-soft);
+}

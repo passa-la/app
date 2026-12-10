@@ -1,0 +1,104 @@
+.map {
+    position: relative;
+    margin: 0;
+    background: var(--color-card);
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    box-shadow: var(--shadow-card);
+}
+
+.map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 780px;
+}
+
+.dots path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+}
+
+.dots path:nth-child(n + 3) {
+    stroke: var(--color-mute);
+}
+
+@media (scripting: enabled) {
+    .dots path {
+        opacity: 0;
+        transition: opacity 0.8s;
+    }
+
+    .map[data-seen] .dots path {
+        opacity: 1;
+        transition-delay: calc(var(--r) * 220ms + 200ms);
+    }
+}
+
+.city {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-card);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.big {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.pin {
+    fill: var(--color-sun);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+}
+
+.pulse {
+    fill: none;
+    stroke: var(--color-sun);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 2.4s ease-out infinite;
+}
+
+.map figcaption {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-top: var(--space-4);
+    font-size: 14px;
+    color: var(--color-mute);
+}
+
+.map figcaption i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-ink);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.4);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dots path {
+        opacity: 1;
+    }
+}

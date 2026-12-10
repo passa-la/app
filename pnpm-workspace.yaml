@@ -1,0 +1,8 @@
+packages:
+  - core
+  - hooks
+  - mobile
+  - web
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

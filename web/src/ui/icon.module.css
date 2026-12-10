@@ -1,0 +1,8 @@
+.icon {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask: var(--glyph) center / contain no-repeat;
+}

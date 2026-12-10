@@ -1,0 +1,15 @@
+.note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-mute);
+}
+
+.alert {
+    color: var(--color-alert);
+}
+
+.dash {
+    border: 1px dashed var(--color-edge);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+}

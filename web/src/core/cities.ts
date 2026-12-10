@@ -1,0 +1,17 @@
+export const cities = [
+    'Recife',
+    'Jaboatão dos Guararapes',
+    'Olinda',
+    'Paulista',
+    'Cabo de Santo Agostinho',
+    'Camaragibe',
+    'São Lourenço da Mata',
+    'Abreu e Lima',
+    'Igarassu',
+    'Moreno',
+    'Ipojuca',
+    'Itapissuma',
+    'Ilha de Itamaracá',
+    'Araçoiaba',
+    'Paudalho',
+]

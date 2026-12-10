@@ -1,0 +1,74 @@
+.field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 46px;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.glyph {
+    font-size: 18px;
+}
+
+.caret {
+    width: 2px;
+    height: 20px;
+    background: var(--color-ink);
+    animation: blink 1s steps(1) infinite;
+}
+
+.radii {
+    display: flex;
+    gap: 6px;
+    margin: var(--space-3) 0;
+}
+
+.radii span {
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-pill);
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.radii .on {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+@media (scripting: enabled) {
+    .search p,
+    .search li {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+            opacity 0.4s,
+            transform 0.4s;
+        transition-delay: calc(var(--k, 0) * 120ms + 100ms);
+    }
+
+    .search[data-done] p,
+    .search[data-done] li {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search p,
+    .search li {
+        opacity: 1;
+        transform: none;
+    }
+}

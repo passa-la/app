@@ -1,0 +1,15 @@
+.honest {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    max-width: 70ch;
+    margin: var(--space-6) 0 0;
+    color: var(--color-mute);
+    font-size: 15px;
+}
+
+.glyph {
+    margin-top: 2px;
+    font-size: 20px;
+    color: var(--color-ink);
+}

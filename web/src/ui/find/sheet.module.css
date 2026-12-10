@@ -1,0 +1,65 @@
+.sheet {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+    box-shadow: 0 -6px 24px color-mix(in srgb, var(--color-ink) 14%, transparent);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 48dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transition: height 0.3s var(--ease-out);
+}
+
+.full {
+    height: 88dvh;
+}
+
+.handle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    height: 24px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.handle span {
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-edge);
+}
+
+.body {
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--space-4) var(--space-4);
+}
+
+@media (min-width: 900px) {
+    .sheet,
+    .full {
+        top: 80px;
+        left: 16px;
+        right: auto;
+        bottom: 16px;
+        width: 420px;
+        height: auto;
+        border: 1px solid var(--color-edge);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+    }
+
+    .handle {
+        display: none;
+    }
+
+    .body {
+        padding: var(--space-4);
+    }
+}

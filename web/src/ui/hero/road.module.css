@@ -1,0 +1,97 @@
+.road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    width: 100%;
+    height: 180px;
+    pointer-events: none;
+}
+
+.border,
+.shoulder,
+.lane,
+.stripe {
+    fill: none;
+}
+
+.border {
+    stroke: color-mix(in srgb, var(--color-ink) 14%, var(--color-paper));
+    stroke-width: 66;
+    stroke-linecap: round;
+}
+
+.shoulder {
+    stroke: var(--color-paper);
+    stroke-width: 60;
+    stroke-linecap: round;
+}
+
+.lane {
+    stroke: var(--color-edge);
+    stroke-width: 55;
+    stroke-linecap: round;
+}
+
+.stripe {
+    stroke: var(--color-sun);
+    stroke-width: 3;
+    stroke-dasharray: 18 14;
+}
+
+.curb {
+    fill: color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+}
+
+.glass {
+    fill: color-mix(in srgb, var(--color-card) 70%, var(--color-edge));
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+}
+
+.glare {
+    fill: none;
+    stroke: var(--color-card);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.ink {
+    fill: var(--color-ink);
+}
+
+.sun {
+    fill: var(--color-sun);
+}
+
+.back {
+    fill: var(--color-back);
+}
+
+.sign {
+    fill: var(--color-sun);
+    stroke: var(--color-ink);
+    stroke-width: 2;
+}
+
+.coat {
+    fill: var(--color-sun);
+    stroke: var(--color-ink);
+    stroke-width: 1.2;
+}
+
+.limb,
+.arm {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.limb {
+    stroke-width: 2.2;
+}
+
+.arm {
+    stroke-width: 2;
+}
